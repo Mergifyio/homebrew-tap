@@ -40,7 +40,8 @@ merge_protections:
       - author != dependabot[bot]
       - author != mergify-ci-bot
     success_conditions:
-      - "#approved-reviews-by >= 1"
+      # Not `#approved-reviews-by`, which counts any App's approval.
+      - approved-reviews-by = @devs
 
 merge_protections_settings:
   reporting_method: deployments
