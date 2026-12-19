@@ -1,14 +1,25 @@
 extends: .github
 
 queue_rules:
-  # Bot bumps (Dependabot, mergify-ci-bot Homebrew autobump): auto-merge once
-  # CI is green, no approval.
+  # Bot bumps: auto-merge once CI is green, no approval. Anything else their
+  # authors open goes to the default queue and waits for a review.
   - name: automated updates
     queue_conditions:
       - base = main
       - or:
           - author = dependabot[bot]
-          - author = mergify-ci-bot
+          # A mergify-cli release's formula bump, which changes nothing else,
+          # from a ci-bot/ branch of this repository, which only the App may
+          # push (infrastructure's rulesets).
+          - and:
+              - author = mergify-cli-mirror[bot]
+              - head-repo-full-name = Mergifyio/homebrew-tap
+              - head ~= ^ci-bot/
+              - -files ~= ^(?!Formula/mergify-cli\.rb$)
+          # The same bump from mergify-ci-bot's fork, until MRGFY-15488.
+          - and:
+              - author = mergify-ci-bot
+              - -files ~= ^(?!Formula/mergify-cli\.rb$)
       - check-success = all-greens
     merge_method: squash
     commit_message_format:
@@ -36,9 +47,18 @@ merge_protections:
       - check-success = all-greens
 
   - name: 👀 Review Requirements
+    # Lifted for the automated updates queue's bumps, written as the ways a
+    # pull request is not one of them.
     if:
       - author != dependabot[bot]
-      - author != mergify-ci-bot
+      - or:
+          - author != mergify-cli-mirror[bot]
+          - head-repo-full-name != Mergifyio/homebrew-tap
+          - -head ~= ^ci-bot/
+          - files ~= ^(?!Formula/mergify-cli\.rb$)
+      - or:
+          - author != mergify-ci-bot
+          - files ~= ^(?!Formula/mergify-cli\.rb$)
     success_conditions:
       # Not `#approved-reviews-by`, which counts any App's approval.
       - approved-reviews-by = @devs
