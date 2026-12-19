@@ -16,10 +16,6 @@ queue_rules:
               - head-repo-full-name = Mergifyio/homebrew-tap
               - head ~= ^ci-bot/
               - -files ~= ^(?!Formula/mergify-cli\.rb$)
-          # The same bump from mergify-ci-bot's fork, until MRGFY-15488.
-          - and:
-              - author = mergify-ci-bot
-              - -files ~= ^(?!Formula/mergify-cli\.rb$)
       - check-success = all-greens
     merge_method: squash
     commit_message_format:
@@ -55,9 +51,6 @@ merge_protections:
           - author != mergify-cli-mirror[bot]
           - head-repo-full-name != Mergifyio/homebrew-tap
           - -head ~= ^ci-bot/
-          - files ~= ^(?!Formula/mergify-cli\.rb$)
-      - or:
-          - author != mergify-ci-bot
           - files ~= ^(?!Formula/mergify-cli\.rb$)
     success_conditions:
       # Not `#approved-reviews-by`, which counts any App's approval.
