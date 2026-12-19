@@ -7,7 +7,7 @@ class MergifyCli < Formula
   # still auto-detects the version from the version-named asset URL. Declaring
   # `version` here would trip `brew audit --strict`'s "redundant with version
   # scanned from URL" check.
-  RELEASE = "2026.12.21".freeze
+  RELEASE = "2026.12.22".freeze
 
   livecheck do
     url :stable
@@ -17,22 +17,22 @@ class MergifyCli < Formula
   on_macos do
     on_arm do
       url "https://github.com/Mergifyio/mergify-cli/releases/download/#{RELEASE}/mergify-#{RELEASE}-aarch64-apple-darwin.tar.gz"
-      sha256 "a4f7c7a99492d6bf8e69ef56f5f31f6ebc35886d6cd62183448f53c63c9dccf5"
+      sha256 "6cb5988f0c387e6795e67e6fffbeb80322695cc74293a4aebf701ce330336000"
     end
     on_intel do
       url "https://github.com/Mergifyio/mergify-cli/releases/download/#{RELEASE}/mergify-#{RELEASE}-x86_64-apple-darwin.tar.gz"
-      sha256 "91e980353999db94b63cd27c457c164269d0fd5e2ca59ae894b472a3a7e4d53e"
+      sha256 "b2d857a591a4f9a36a019de2e2be7dc42fcd5168ebb0d5fbaee36ae5c65f9bed"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Mergifyio/mergify-cli/releases/download/#{RELEASE}/mergify-#{RELEASE}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "020b6510ad75faafc01cf44195539b5086323b8f01383ef5eedecd229e22d4f8"
+      sha256 "1b4e0cba77c37d2c5ea00a942a9292e6e9d20d58f8d8e8b8b5f6de391b5a46a2"
     end
     on_intel do
       url "https://github.com/Mergifyio/mergify-cli/releases/download/#{RELEASE}/mergify-#{RELEASE}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "5b6c13737a19ddf644123e29ae0bcc04c8047dfaf7f800ca5d0de25d62fb06f3"
+      sha256 "255267589cb2f1435745074873fae734cb0835d3b566686a0208fa54a1a92028"
     end
   end
 
